@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import Button from './Button.vue';
+const API_BASE_URL = "http://localhost:3000";
 // ... script remains the same
 const props = defineProps<{
     text: string;
@@ -7,6 +9,11 @@ const props = defineProps<{
     pic: string;
     btncolor: string;
 }>();
+const getImages = computed(() => {
+  if (!props.pic) return '';
+  return `${API_BASE_URL}/${props.pic}`
+});
+
 </script>
 
 
@@ -16,6 +23,6 @@ const props = defineProps<{
         <h1 class="text-black font-bold text-xl">{{ props.text }}</h1> 
         <Button :btncolor="props.btncolor"/>
     </div> 
-    <img :src="props.pic" alt="pic" class="absolute bottom-0 right-0 h-46 w-auto object-contain"/> </div>
+    <img :src="getImages" alt="pic" class="absolute bottom-0 right-0 h-46 w-auto object-contain"/> </div>
 
 </template>
